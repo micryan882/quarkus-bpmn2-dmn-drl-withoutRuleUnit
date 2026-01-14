@@ -1,0 +1,32 @@
+package com.edw.queries;
+ruleflow-group "loan-rules";
+
+import com.edw.model.Loan;
+
+rule HighRiskCustomerEverythingBelowMinimum when
+    $L: Loan(age <= 20, salary <= 1000)
+then
+    modify($L) { setRisk("High") };
+end
+
+rule MediumRiskCustomerAgeBelowMinimum when
+    $L: Loan(age <= 20, salary > 1000)
+then
+    modify($L) { setRisk("Medium") };
+end
+
+rule MediumRiskCustomerSalaryBelowMinimum when
+    $L: Loan(age > 20, salary <= 1000)
+then
+    modify($L) { setRisk("Medium") };
+end
+
+rule LowRiskCustomerSalaryEverythingAboveMinimum when
+    $L: Loan(age > 20, salary > 1000)
+then
+    modify($L) { setRisk("Low") };
+end
+
+query GetRisk
+    $L: Loan()
+end
